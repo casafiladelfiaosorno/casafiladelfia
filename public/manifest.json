@@ -1,0 +1,26 @@
+{
+  "name": "Casa Filadelfia",
+  "short_name": "Filadelfia",
+  "description": "Control de asistencia y gestión para Casa Filadelfia Osorno",
+  "start_url": "/asistencia",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4ed8",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "utilities"],
+  "lang": "es-CL"
+}
