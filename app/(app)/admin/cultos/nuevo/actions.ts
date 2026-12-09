@@ -39,9 +39,9 @@ export async function crearCulto(formData: FormData) {
 
   if (error) {
     if (error.code === '23505') {
-      return { error: 'Ya existe un culto para esa fecha.' }
+      redirect('/admin/cultos/nuevo?error=Ya+existe+un+culto+para+esa+fecha.')
     }
-    return { error: error.message }
+    redirect(`/admin/cultos/nuevo?error=${encodeURIComponent(error.message)}`)
   }
 
   redirect('/admin')
