@@ -120,91 +120,91 @@ export function RegistroForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-      {/* Nombre */}
-      <Field label="Nombre" error={errors.nombre}>
-        <input
-          type="text" value={nombre} required autoComplete="given-name" maxLength={20}
-          onChange={e => setNombre(capitalizarNombre(e.target.value))}
-          onBlur={() => {
-            const t = nombre.trim()
-            setErrors(prev => ({ ...prev, nombre: t.length < 2 ? 'Ingresa tu nombre' : t.length > 20 ? 'Máximo 20 caracteres' : '' }))
-          }}
-          placeholder="Ej: Juan"
-          className={inputClass(!!errors.nombre)}
-        />
-      </Field>
-
-      {/* Apellido */}
-      <Field label="Apellido" error={errors.apellido}>
-        <input
-          type="text" value={apellido} required autoComplete="family-name" maxLength={20}
-          onChange={e => setApellido(capitalizarNombre(e.target.value))}
-          onBlur={() => {
-            const t = apellido.trim()
-            setErrors(prev => ({ ...prev, apellido: t.length < 2 ? 'Ingresa tu apellido' : t.length > 20 ? 'Máximo 20 caracteres' : '' }))
-          }}
-          placeholder="Ej: Pérez"
-          className={inputClass(!!errors.apellido)}
-        />
-      </Field>
-
-      {/* Correo */}
-      <Field label="Correo electrónico" error={errors.email}>
-        <input
-          type="email" value={email} required autoComplete="email"
-          onChange={e => setEmail(e.target.value.trim())}
-          onBlur={() => {
-            const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-            setErrors(prev => ({ ...prev, email: ok ? '' : 'Correo inválido' }))
-          }}
-          placeholder="tu@correo.cl"
-          className={inputClass(!!errors.email)}
-        />
-      </Field>
-
-      {/* Confirmar correo */}
-      <Field label="Confirmar correo" error={errors.confirmEmail}>
-        <input
-          type="email" value={confirmEmail} required
-          onChange={e => setConfirmEmail(e.target.value.trim())}
-          onBlur={() => setErrors(prev => ({ ...prev, confirmEmail: email !== confirmEmail ? 'Los correos no coinciden' : '' }))}
-          placeholder="tu@correo.cl"
-          className={inputClass(!!errors.confirmEmail)}
-        />
-      </Field>
-
-      {/* RUT */}
-      <Field label="RUT" error={errors.rut} hint="Ej: 12.345.678-9">
-        <input
-          type="text" value={rut} required autoComplete="off" inputMode="numeric"
-          onChange={e => {
-            const formatted = formatRUT(e.target.value)
-            setRut(formatted)
-            if (errors.rut && validarRUT(formatted)) setErrors(prev => ({ ...prev, rut: '' }))
-          }}
-          onBlur={() => setErrors(prev => ({ ...prev, rut: validarRUT(rut) ? '' : 'RUT inválido' }))}
-          placeholder="12.345.678-9"
-          className={inputClass(!!errors.rut)}
-        />
-      </Field>
-
-      {/* Teléfono */}
-      <Field label="Teléfono" error={errors.telefono}>
-        <div className="flex">
-          <span className="flex items-center px-3 h-12 rounded-l-lg border border-r-0 border-gray-200 bg-gray-50 text-[13px] text-gray-500 select-none">+569</span>
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
+      {/* Nombre + Apellido */}
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Nombre" error={errors.nombre}>
           <input
-            type="tel" value={telefono} autoComplete="tel" inputMode="numeric"
-            onChange={e => setTelefono(formatTelefono(e.target.value))}
+            type="text" value={nombre} required autoComplete="given-name" maxLength={20}
+            onChange={e => setNombre(capitalizarNombre(e.target.value))}
             onBlur={() => {
-              const raw = telefono.replace(/\s/g, '')
-              setErrors(prev => ({ ...prev, telefono: raw.length === 0 ? 'Ingresa tu teléfono' : raw.length !== 8 ? 'Teléfono incompleto' : '' }))
+              const t = nombre.trim()
+              setErrors(prev => ({ ...prev, nombre: t.length < 2 ? 'Ingresa tu nombre' : t.length > 20 ? 'Máximo 20 caracteres' : '' }))
             }}
-            placeholder="XX XX XX XX"
-            className="flex-1 h-12 rounded-r-lg border border-gray-200 bg-gray-50/60 px-3 text-[14px] text-gray-900 outline-none transition-all focus:border-[#7c3aed] focus:bg-white focus:ring-4 focus:ring-[#7c3aed]/8 placeholder:text-gray-300"
+            placeholder="Ej: Juan"
+            className={inputClass(!!errors.nombre)}
           />
-        </div>
-      </Field>
+        </Field>
+        <Field label="Apellido" error={errors.apellido}>
+          <input
+            type="text" value={apellido} required autoComplete="family-name" maxLength={20}
+            onChange={e => setApellido(capitalizarNombre(e.target.value))}
+            onBlur={() => {
+              const t = apellido.trim()
+              setErrors(prev => ({ ...prev, apellido: t.length < 2 ? 'Ingresa tu apellido' : t.length > 20 ? 'Máximo 20 caracteres' : '' }))
+            }}
+            placeholder="Ej: Pérez"
+            className={inputClass(!!errors.apellido)}
+          />
+        </Field>
+      </div>
+
+      {/* Correo + Confirmar */}
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Correo electrónico" error={errors.email}>
+          <input
+            type="email" value={email} required autoComplete="email"
+            onChange={e => setEmail(e.target.value.trim())}
+            onBlur={() => {
+              const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+              setErrors(prev => ({ ...prev, email: !email ? 'Ingresa tu correo' : ok ? '' : 'Correo inválido' }))
+            }}
+            placeholder="tu@correo.cl"
+            className={inputClass(!!errors.email)}
+          />
+        </Field>
+        <Field label="Confirmar correo" error={errors.confirmEmail}>
+          <input
+            type="email" value={confirmEmail} required
+            onChange={e => setConfirmEmail(e.target.value.trim())}
+            onBlur={() => setErrors(prev => ({ ...prev, confirmEmail: email !== confirmEmail ? 'Los correos no coinciden' : '' }))}
+            placeholder="tu@correo.cl"
+            className={inputClass(!!errors.confirmEmail)}
+          />
+        </Field>
+      </div>
+
+      {/* RUT + Teléfono */}
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="RUT" error={errors.rut}>
+          <input
+            type="text" value={rut} required autoComplete="off" inputMode="numeric"
+            onChange={e => {
+              const formatted = formatRUT(e.target.value)
+              setRut(formatted)
+              if (errors.rut && validarRUT(formatted)) setErrors(prev => ({ ...prev, rut: '' }))
+            }}
+            onBlur={() => setErrors(prev => ({ ...prev, rut: validarRUT(rut) ? '' : 'RUT inválido' }))}
+            placeholder="12.345.678-9"
+            className={inputClass(!!errors.rut)}
+          />
+        </Field>
+        <Field label="Teléfono" error={errors.telefono}>
+          <div className="flex">
+            <span className="flex items-center px-2 h-11 rounded-l-lg border border-r-0 border-gray-200 bg-gray-50 text-[12px] text-gray-500 select-none">+569</span>
+            <input
+              type="tel" value={telefono} required autoComplete="tel" inputMode="numeric"
+              onChange={e => setTelefono(formatTelefono(e.target.value))}
+              onBlur={() => {
+                const raw = telefono.replace(/\s/g, '')
+                setErrors(prev => ({ ...prev, telefono: raw.length === 0 ? 'Ingresa tu teléfono' : raw.length !== 8 ? 'Teléfono incompleto' : '' }))
+              }}
+              placeholder="XX XX XX XX"
+              className="flex-1 h-11 rounded-r-lg border border-gray-200 bg-gray-50/60 px-2 text-[13px] text-gray-900 outline-none transition-all focus:border-[#7c3aed] focus:bg-white focus:ring-4 focus:ring-[#7c3aed]/8 placeholder:text-gray-300"
+            />
+          </div>
+        </Field>
+      </div>
 
       {/* Términos */}
       <div>
@@ -219,7 +219,7 @@ export function RegistroForm() {
               {acepto && <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><polyline points="1,4 4,7 9,1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>}
             </div>
           </div>
-          <span className="text-[12px] text-gray-500 leading-relaxed">
+          <span className="text-[11px] text-gray-500 leading-relaxed">
             Acepto que mis datos sean usados para gestionar mi membresía en Iglesia Casa Filadelfia, conforme a la Ley 19.628 de protección de datos personales.
           </span>
         </label>
@@ -232,7 +232,7 @@ export function RegistroForm() {
 
       <button
         type="submit" disabled={submitting}
-        className="w-full h-12 rounded-lg bg-[#7c3aed] hover:bg-[#6d28d9] active:scale-[0.98] text-white text-[13px] font-medium tracking-wide transition-all duration-150 shadow-[0_1px_3px_rgba(0,0,0,0.12)] hover:shadow-[0_4px_16px_rgba(124,58,237,0.35)] disabled:opacity-60 disabled:cursor-not-allowed mt-1"
+        className="w-full h-11 rounded-lg bg-[#7c3aed] hover:bg-[#6d28d9] active:scale-[0.98] text-white text-[13px] font-medium tracking-wide transition-all duration-150 shadow-[0_1px_3px_rgba(0,0,0,0.12)] hover:shadow-[0_4px_16px_rgba(124,58,237,0.35)] disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {submitting ? 'Enviando…' : 'Solicitar acceso'}
       </button>
@@ -254,5 +254,5 @@ function Field({ label, error, hint, children }: { label: string; error?: string
 }
 
 function inputClass(hasError: boolean) {
-  return `w-full h-12 rounded-lg border ${hasError ? 'border-red-400 bg-red-50/40' : 'border-gray-200 bg-gray-50/60'} px-4 text-[14px] text-gray-900 outline-none transition-all duration-200 focus:border-[#7c3aed] focus:bg-white focus:ring-4 focus:ring-[#7c3aed]/8 placeholder:text-gray-300`
+  return `w-full h-11 rounded-lg border ${hasError ? 'border-red-400 bg-red-50/40' : 'border-gray-200 bg-gray-50/60'} px-3 text-[13px] text-gray-900 outline-none transition-all duration-200 focus:border-[#7c3aed] focus:bg-white focus:ring-4 focus:ring-[#7c3aed]/8 placeholder:text-gray-300`
 }
