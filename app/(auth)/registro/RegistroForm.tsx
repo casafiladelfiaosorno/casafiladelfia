@@ -60,13 +60,17 @@ export function RegistroForm() {
   function validate() {
     const e: FieldErrors = {}
     if (nombre.trim().length < 2) e.nombre = 'Ingresa tu nombre'
+    if (nombre.trim().length > 20) e.nombre = 'Máximo 20 caracteres'
     if (apellido.trim().length < 2) e.apellido = 'Ingresa tu apellido'
+    if (apellido.trim().length > 20) e.apellido = 'Máximo 20 caracteres'
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRe.test(email)) e.email = 'Correo inválido'
+    if (!email) e.email = 'Ingresa tu correo'
+    else if (!emailRe.test(email)) e.email = 'Correo inválido'
     if (email !== confirmEmail) e.confirmEmail = 'Los correos no coinciden'
     if (!validarRUT(rut)) e.rut = 'RUT inválido'
     const rawPhone = telefono.replace(/\s/g, '')
-    if (rawPhone.length > 0 && rawPhone.length !== 8) e.telefono = 'Teléfono incompleto (+569 XX XX XX XX)'
+    if (rawPhone.length === 0) e.telefono = 'Ingresa tu teléfono'
+    else if (rawPhone.length !== 8) e.telefono = 'Teléfono incompleto (+569 XX XX XX XX)'
     if (!acepto) e.acepto = 'Debes aceptar los términos'
     return e
   }
@@ -84,10 +88,15 @@ export function RegistroForm() {
     fd.append('email', email)
     fd.append('rut', rut)
     fd.append('telefono', telefono ? `+569 ${telefono}` : '')
-    const result = await registroAction(fd)
-    setSubmitting(false)
-    if (result?.error) setServerError(result.error)
-    else setSent(true)
+    try {
+      const result = await registroAction(fd)
+      if (result?.error) setServerError(result.error)
+      else setSent(true)
+    } catch {
+      setServerError('Error de conexión. Intenta de nuevo.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   if (sent) {
@@ -115,9 +124,12 @@ export function RegistroForm() {
       {/* Nombre */}
       <Field label="Nombre" error={errors.nombre}>
         <input
-          type="text" value={nombre} required autoComplete="given-name"
+          type="text" value={nombre} required autoComplete="given-name" maxLength={20}
           onChange={e => setNombre(capitalizarNombre(e.target.value))}
-          onBlur={() => setErrors(prev => ({ ...prev, nombre: nombre.trim().length < 2 ? 'Ingresa tu nombre' : '' }))}
+          onBlur={() => {
+            const t = nombre.trim()
+            setErrors(prev => ({ ...prev, nombre: t.length < 2 ? 'Ingresa tu nombre' : t.length > 20 ? 'Máximo 20 caracteres' : '' }))
+          }}
           placeholder="Ej: Juan"
           className={inputClass(!!errors.nombre)}
         />
@@ -126,9 +138,12 @@ export function RegistroForm() {
       {/* Apellido */}
       <Field label="Apellido" error={errors.apellido}>
         <input
-          type="text" value={apellido} required autoComplete="family-name"
+          type="text" value={apellido} required autoComplete="family-name" maxLength={20}
           onChange={e => setApellido(capitalizarNombre(e.target.value))}
-          onBlur={() => setErrors(prev => ({ ...prev, apellido: apellido.trim().length < 2 ? 'Ingresa tu apellido' : '' }))}
+          onBlur={() => {
+            const t = apellido.trim()
+            setErrors(prev => ({ ...prev, apellido: t.length < 2 ? 'Ingresa tu apellido' : t.length > 20 ? 'Máximo 20 caracteres' : '' }))
+          }}
           placeholder="Ej: Pérez"
           className={inputClass(!!errors.apellido)}
         />
@@ -175,7 +190,7 @@ export function RegistroForm() {
       </Field>
 
       {/* Teléfono */}
-      <Field label="Teléfono (opcional)" error={errors.telefono}>
+      <Field label="Teléfono" error={errors.telefono}>
         <div className="flex">
           <span className="flex items-center px-3 h-12 rounded-l-lg border border-r-0 border-gray-200 bg-gray-50 text-[13px] text-gray-500 select-none">+569</span>
           <input
@@ -183,7 +198,7 @@ export function RegistroForm() {
             onChange={e => setTelefono(formatTelefono(e.target.value))}
             onBlur={() => {
               const raw = telefono.replace(/\s/g, '')
-              setErrors(prev => ({ ...prev, telefono: raw.length > 0 && raw.length !== 8 ? 'Teléfono incompleto' : '' }))
+              setErrors(prev => ({ ...prev, telefono: raw.length === 0 ? 'Ingresa tu teléfono' : raw.length !== 8 ? 'Teléfono incompleto' : '' }))
             }}
             placeholder="XX XX XX XX"
             className="flex-1 h-12 rounded-r-lg border border-gray-200 bg-gray-50/60 px-3 text-[14px] text-gray-900 outline-none transition-all focus:border-[#7c3aed] focus:bg-white focus:ring-4 focus:ring-[#7c3aed]/8 placeholder:text-gray-300"
