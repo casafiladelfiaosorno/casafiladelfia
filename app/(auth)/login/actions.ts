@@ -33,5 +33,5 @@ export async function loginAction(formData: FormData) {
     redirect(`/login?error=${encodeURIComponent('Correo o contraseña incorrectos')}`)
   }
 
-  redirect('/')
+  redirect('/asistencia')
 }

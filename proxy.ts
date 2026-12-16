@@ -34,7 +34,7 @@ export async function proxy(request: NextRequest) {
   // Public paths that don't require auth
   const publicPaths = ['/login', '/registro', '/auth']
   // Accessible sin auth y sin redirigir a usuarios autenticados
-  const semipublicPaths = ['/crear-contrasena', '/']
+  const semipublicPaths = ['/crear-contrasena']
 
   const isPublicPath = publicPaths.some((p) => pathname.startsWith(p))
   const isSemipublicPath = semipublicPaths.some((p) => pathname.startsWith(p))
