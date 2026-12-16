@@ -28,26 +28,26 @@ export default async function SolicitudesPage({
   const procesadas = solicitudes?.filter(s => s.estado !== 'pendiente') ?? []
 
   return (
-    <div className="min-h-screen bg-[#f5f5f7]">
+    <div className="min-h-screen bg-[#D1C1DB]">
 
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-md border-b border-gray-200/60 sticky top-0 z-10">
+      <header className="bg-[#D1C1DB] border-b border-[#855DA0]/20 sticky top-0 z-10">
         <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <a href="/admin" className="w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors">
+            <a href="/admin" className="w-7 h-7 rounded-full bg-[#512F70]/10 hover:bg-[#512F70]/20 flex items-center justify-center transition-colors">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                <path d="M19 12H5M12 5l-7 7 7 7" stroke="#6b7280" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M19 12H5M12 5l-7 7 7 7" stroke="#512F70" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </a>
             <div>
-              <p className="text-sm font-semibold text-gray-900 leading-tight">Solicitudes</p>
-              <p className="text-[10px] text-gray-400 leading-tight">{pendientes.length} pendiente{pendientes.length !== 1 ? 's' : ''}</p>
+              <p className="text-sm font-semibold text-[#1C0040] leading-tight">Solicitudes</p>
+              <p className="text-[10px] text-[#855DA0] leading-tight">{pendientes.length} pendiente{pendientes.length !== 1 ? 's' : ''}</p>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-6 pb-safe space-y-4">
+      <main className="max-w-2xl mx-auto px-4 py-6 space-y-4">
 
         {/* Toast feedback */}
         {params.aprobada && (

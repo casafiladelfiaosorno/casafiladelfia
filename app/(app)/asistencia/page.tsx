@@ -85,23 +85,23 @@ export default async function AsistenciaPage() {
   const badge = culto ? (tipoBadge[culto.tipo] ?? tipoBadge.especial) : null
 
   return (
-    <div className="min-h-screen bg-[#f5f5f7]">
+    <div className="min-h-screen bg-[#D1C1DB]">
 
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-md border-b border-gray-200/60 sticky top-0 z-10">
+      <header className="bg-[#D1C1DB] border-b border-[#855DA0]/20 sticky top-0 z-10">
         <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-violet-600 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-[#512F70] flex items-center justify-center">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-            <span className="text-sm font-semibold text-gray-900">Casa Filadelfia</span>
+            <span className="text-sm font-semibold text-[#1C0040]">Casa Filadelfia</span>
           </div>
           <div className="flex items-center gap-3">
             <div className="text-right">
-              <p className="text-xs font-medium text-gray-800 leading-tight">{primerNombre}</p>
-              <p className="text-[10px] text-gray-400">{roleLabel[membresia.role] ?? membresia.role}</p>
+              <p className="text-xs font-medium text-[#1C0040] leading-tight">{primerNombre}</p>
+              <p className="text-[10px] text-[#855DA0]">{roleLabel[membresia.role] ?? membresia.role}</p>
             </div>
             <form action={logoutAction}>
               <button type="submit" title="Cerrar sesión"
@@ -117,7 +117,7 @@ export default async function AsistenciaPage() {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-6 pb-safe space-y-4">
+      <main className="max-w-2xl mx-auto px-4 py-6 space-y-4">
 
         {culto ? (
           <>
