@@ -1,6 +1,6 @@
 'use server'
 
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from '@/lib/supabase/server'
 
 export async function registroAction(formData: FormData) {
   const nombre = formData.get('nombre') as string
@@ -9,10 +9,7 @@ export async function registroAction(formData: FormData) {
   const rut = formData.get('rut') as string
   const telefono = formData.get('telefono') as string
 
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  )
+  const supabase = await createClient()
 
   const { error } = await supabase
     .from('solicitudes_registro')
