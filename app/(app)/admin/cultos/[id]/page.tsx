@@ -46,24 +46,24 @@ export default async function CultoAsistentesPage({ params }: { params: Promise<
   const badge = tipoBadge[culto.tipo] ?? tipoBadge.especial
 
   return (
-    <div className="min-h-screen bg-[#D1C1DB]">
+    <div className="min-h-screen bg-white">
 
       {/* Header */}
-      <header className="bg-[#D1C1DB] border-b border-[#855DA0]/20 sticky top-0 z-10">
+      <header className="bg-white border-b border-[#7C3AED]/12 sticky top-0 z-10">
         <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <a href="/admin" className="w-7 h-7 rounded-full bg-[#512F70]/10 hover:bg-[#512F70]/20 flex items-center justify-center transition-colors">
+            <a href="/admin" className="w-7 h-7 rounded-full bg-[#7C3AED]/10 hover:bg-[#7C3AED]/20 flex items-center justify-center transition-colors">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                <path d="M19 12H5M12 5l-7 7 7 7" stroke="#512F70" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M19 12H5M12 5l-7 7 7 7" stroke="#7C3AED" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </a>
             <div>
-              <p className="text-sm font-semibold text-[#1C0040] leading-tight">{culto.nombre}</p>
-              <p className="text-[10px] text-[#855DA0] capitalize leading-tight">{fecha}</p>
+              <p className="text-sm font-semibold text-[#1A1A2E] leading-tight">{culto.nombre}</p>
+              <p className="text-[10px] text-[#9F67FF] capitalize leading-tight">{fecha}</p>
             </div>
           </div>
           <a href={`/admin/cultos/${id}/qr`}
-            className="flex items-center gap-1.5 text-xs text-[#512F70] font-medium border border-[#855DA0]/40 rounded-lg px-2.5 py-1.5 hover:bg-[#512F70]/10 transition-colors">
+            className="flex items-center gap-1.5 text-xs text-[#7C3AED] font-medium border border-[#7C3AED]/30 rounded-lg px-2.5 py-1.5 hover:bg-[#7C3AED]/10 transition-colors">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
               <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.8"/>
               <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.8"/>

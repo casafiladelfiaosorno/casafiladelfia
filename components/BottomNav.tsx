@@ -71,8 +71,8 @@ export default function BottomNav({ isAdmin }: Props) {
         bottom: 0,
         left: 0,
         right: 0,
-        background: 'white',
-        borderTop: '1px solid rgba(133,93,160,0.15)',
+        background: '#FFFFFF',
+        borderTop: '1px solid rgba(124,58,237,0.12)',
         display: 'flex',
         padding: '6px 8px',
         paddingBottom: 'max(8px, env(safe-area-inset-bottom))',
@@ -97,8 +97,8 @@ export default function BottomNav({ isAdmin }: Props) {
               borderRadius: '10px',
               textDecoration: 'none',
               transition: 'background 0.15s',
-              background: active ? '#512F70' : 'transparent',
-              color: active ? '#D1C1DB' : '#855DA0',
+              background: active ? '#7C3AED' : 'transparent',
+              color: active ? '#FFFFFF' : '#9F67FF',
               WebkitTapHighlightColor: 'transparent',
             }}
           >
