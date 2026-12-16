@@ -2,7 +2,7 @@ import { loginAction } from './actions'
 import { LoginCarousel } from './LoginCarousel'
 
 interface Props {
-  searchParams: Promise<{ error?: string; sent?: string; email?: string }>
+  searchParams: Promise<{ error?: string }>
 }
 
 export default async function LoginPage({ searchParams }: Props) {
@@ -27,11 +27,7 @@ export default async function LoginPage({ searchParams }: Props) {
         </div>
 
         <div className="max-w-[340px] w-full mx-auto">
-          {params.sent ? (
-            <SuccessState email={params.email ?? ''} />
-          ) : (
-            <FormState error={params.error} />
-          )}
+          <FormState error={params.error} />
         </div>
 
         <p className="text-center text-[11px] text-gray-300 mt-10 max-w-[340px] mx-auto">
@@ -53,7 +49,7 @@ function FormState({ error }: { error?: string }) {
         Bienvenido
       </h1>
       <p className="text-[13px] text-gray-400 leading-relaxed mb-9">
-        Ingresa tu correo para recibir un enlace de acceso seguro.
+        Ingresa tus credenciales para acceder al sistema.
       </p>
 
       <form action={loginAction}>
@@ -63,7 +59,7 @@ function FormState({ error }: { error?: string }) {
         >
           Correo electrónico
         </label>
-        <div className="relative mb-5">
+        <div className="relative mb-4">
           <input
             id="email"
             name="email"
@@ -71,6 +67,24 @@ function FormState({ error }: { error?: string }) {
             required
             autoComplete="email"
             placeholder="tu@correo.cl"
+            className="w-full h-12 rounded-lg border border-gray-200 bg-gray-50/60 px-4 text-[14px] text-gray-900 outline-none transition-all duration-200 focus:border-[#7c3aed] focus:bg-white focus:ring-4 focus:ring-[#7c3aed]/8 placeholder:text-gray-300"
+          />
+        </div>
+
+        <label
+          htmlFor="password"
+          className="block text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-400 mb-2"
+        >
+          Contraseña
+        </label>
+        <div className="relative mb-5">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            autoComplete="current-password"
+            placeholder="••••••••"
             className="w-full h-12 rounded-lg border border-gray-200 bg-gray-50/60 px-4 text-[14px] text-gray-900 outline-none transition-all duration-200 focus:border-[#7c3aed] focus:bg-white focus:ring-4 focus:ring-[#7c3aed]/8 placeholder:text-gray-300"
           />
         </div>
@@ -83,9 +97,13 @@ function FormState({ error }: { error?: string }) {
 
         <button
           type="submit"
-          className="w-full h-12 rounded-lg bg-[#7c3aed] hover:bg-[#6d28d9] active:scale-[0.98] text-white text-[13px] font-medium tracking-wide transition-all duration-150 shadow-[0_1px_3px_rgba(0,0,0,0.12)] hover:shadow-[0_4px_16px_rgba(124,58,237,0.35)]"
+          className="w-full h-12 rounded-lg bg-[#7c3aed] hover:bg-[#6d28d9] active:scale-[0.98] text-white text-[13px] font-medium tracking-wide transition-all duration-150 shadow-[0_1px_3px_rgba(0,0,0,0.12)] hover:shadow-[0_4px_16px_rgba(124,58,237,0.35)] flex items-center justify-center gap-2"
         >
-          Enviar enlace de acceso
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" stroke="white" strokeWidth="2" strokeLinejoin="round"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          Ingresar
         </button>
       </form>
 
@@ -101,36 +119,6 @@ function FormState({ error }: { error?: string }) {
   )
 }
 
-function SuccessState({ email }: { email: string }) {
-  return (
-    <div className="flex flex-col gap-5 animate-scale-pop">
-      <div className="w-12 h-12 rounded-full bg-[#7c3aed]/10 flex items-center justify-center">
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-          <polyline
-            points="4,11 9,16 18,7"
-            stroke="#7c3aed"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ strokeDasharray: 28, strokeDashoffset: 0, animation: 'check-draw 0.45s 0.1s ease both' }}
-          />
-        </svg>
-      </div>
-
-      <div>
-        <h2 className="text-[20px] font-semibold text-gray-900 tracking-tight">Revisa tu correo</h2>
-        <p className="mt-2 text-[13px] text-gray-400 leading-relaxed">
-          Enviamos un enlace a <span className="text-gray-700 font-medium">{email}</span>.
-          Válido por 10 minutos.
-        </p>
-      </div>
-
-      <a href="/login" className="text-[12px] text-[#7c3aed] hover:underline self-start">
-        ← Usar otro correo
-      </a>
-    </div>
-  )
-}
 
 function LogoMark({ size = 52 }: { size?: number }) {
   const r = size / 2
