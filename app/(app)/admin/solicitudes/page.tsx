@@ -47,7 +47,7 @@ export default async function SolicitudesPage({
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-6 space-y-4">
+      <main className="max-w-2xl mx-auto px-4 py-6 pb-safe space-y-4">
 
         {/* Toast feedback */}
         {params.aprobada && (
@@ -95,6 +95,7 @@ export default async function SolicitudesPage({
             <ul className="divide-y divide-gray-100">
               {pendientes.map((sol) => (
                 <li key={sol.id} className="px-5 py-4">
+                  {/* Info del solicitante */}
                   <div className="flex items-start gap-3">
                     <div className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center shrink-0 mt-0.5">
                       <span className="text-xs font-bold text-gray-500">
@@ -114,22 +115,23 @@ export default async function SolicitudesPage({
                         })}
                       </p>
                     </div>
-                    <div className="flex flex-col gap-2 shrink-0">
-                      <form action={aprobarSolicitud}>
-                        <input type="hidden" name="solicitudId" value={sol.id} />
-                        <button type="submit"
-                          className="text-xs bg-emerald-600 hover:bg-emerald-700 active:scale-[0.97] text-white font-semibold px-3.5 py-1.5 rounded-lg w-full transition-all">
-                          Aprobar
-                        </button>
-                      </form>
-                      <form action={rechazarSolicitud}>
-                        <input type="hidden" name="solicitudId" value={sol.id} />
-                        <button type="submit"
-                          className="text-xs border border-gray-200 text-gray-500 hover:bg-gray-50 active:scale-[0.97] px-3.5 py-1.5 rounded-lg w-full transition-all">
-                          Rechazar
-                        </button>
-                      </form>
-                    </div>
+                  </div>
+                  {/* Botones - full width para fácil toque en mobile */}
+                  <div className="flex gap-2 mt-3 ml-12">
+                    <form action={aprobarSolicitud} className="flex-1">
+                      <input type="hidden" name="solicitudId" value={sol.id} />
+                      <button type="submit"
+                        className="w-full h-10 text-sm bg-emerald-600 hover:bg-emerald-700 active:scale-[0.97] text-white font-semibold rounded-xl transition-all">
+                        Aprobar
+                      </button>
+                    </form>
+                    <form action={rechazarSolicitud} className="flex-1">
+                      <input type="hidden" name="solicitudId" value={sol.id} />
+                      <button type="submit"
+                        className="w-full h-10 text-sm border border-gray-200 text-gray-600 hover:bg-gray-50 active:scale-[0.97] rounded-xl transition-all">
+                        Rechazar
+                      </button>
+                    </form>
                   </div>
                 </li>
               ))}

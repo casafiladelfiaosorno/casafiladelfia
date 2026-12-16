@@ -17,10 +17,7 @@ export default async function LoginPage({ searchParams }: Props) {
       </div>
 
       {/* Panel derecho — formulario */}
-      <div
-        className="flex-1 flex flex-col justify-center bg-white"
-        style={{ padding: '48px 52px' }}
-      >
+      <div className="flex-1 flex flex-col justify-center bg-white px-5 py-14 md:px-[52px] md:py-[48px]">
         {/* Logo — solo mobile */}
         <div className="flex justify-center mb-10 md:hidden">
           <LogoMark size={52} />

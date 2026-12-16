@@ -75,7 +75,7 @@ export default async function CultoAsistentesPage({ params }: { params: Promise<
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-6 space-y-4">
+      <main className="max-w-2xl mx-auto px-4 py-6 pb-safe space-y-4">
 
         {/* Resumen */}
         <div className="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-5">
