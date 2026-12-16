@@ -114,7 +114,6 @@ export default async function AdminPage() {
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <a href={`/admin/cultos/${culto.id}/qr`}
-                          onClick={e => e.stopPropagation()}
                           className="text-xs text-violet-600 hover:underline font-medium">QR</a>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-gray-300 group-hover:text-gray-400 transition-colors">
                           <path d="M9 18l6-6-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
