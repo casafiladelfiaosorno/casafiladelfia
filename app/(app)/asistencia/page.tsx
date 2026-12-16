@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { marcarAsistencia } from './actions'
 import { connection } from 'next/server'
+import { logoutAction } from '@/app/(auth)/logout/actions'
 
 export default async function AsistenciaPage() {
   await connection()
@@ -35,6 +36,14 @@ export default async function AsistenciaPage() {
             Tu cuenta fue creada pero aún no está vinculada a una iglesia.
             Contacta al administrador para completar el proceso.
           </p>
+          <form action={logoutAction}>
+            <button
+              type="submit"
+              className="mt-2 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-700 underline underline-offset-2"
+            >
+              Cerrar sesión
+            </button>
+          </form>
         </div>
       </div>
     )
