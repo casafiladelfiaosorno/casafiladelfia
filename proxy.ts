@@ -33,16 +33,20 @@ export async function proxy(request: NextRequest) {
 
   // Public paths that don't require auth
   const publicPaths = ['/login', '/registro', '/auth']
+  // Accessible sin auth y sin redirigir a usuarios autenticados
+  const semipublicPaths = ['/crear-contrasena']
+
   const isPublicPath = publicPaths.some((p) => pathname.startsWith(p))
+  const isSemipublicPath = semipublicPaths.some((p) => pathname.startsWith(p))
 
   // Redirect unauthenticated users to login
-  if (!user && !isPublicPath) {
+  if (!user && !isPublicPath && !isSemipublicPath) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     return NextResponse.redirect(url)
   }
 
-  // Redirect authenticated users away from auth pages
+  // Redirect authenticated users away from auth pages (but NOT from semipublic)
   if (user && isPublicPath && !pathname.startsWith('/auth')) {
     const url = request.nextUrl.clone()
     url.pathname = '/asistencia'

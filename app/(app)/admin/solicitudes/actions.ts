@@ -58,10 +58,9 @@ export async function aprobarSolicitud(formData: FormData) {
   const headersList = await headers()
   const host = headersList.get('host') ?? 'localhost:3000'
   const proto = host.startsWith('localhost') || host.startsWith('127.') ? 'http' : 'https'
-  const emailRedirectTo = `${proto}://${host}/auth/callback`
+  const emailRedirectTo = `${proto}://${host}/auth/callback?next=/crear-contrasena`
 
-  // Enviar magic link para que el nuevo miembro cree su sesión
-  // Al completar el login, el trigger de Supabase creará su profile
+  // Enviar magic link para que el nuevo miembro cree su contraseña
   await supabase.auth.signInWithOtp({
     email: sol.email,
     options: {
